@@ -1,0 +1,52 @@
+<div class="movie-search-container">
+  <h1>Movie Search App</h1>
+  
+  <div class="search-box">
+    <input 
+      type="text" 
+      [(ngModel)]="searchQuery" 
+      placeholder="Search for movies..."
+      (keyup.enter)="searchMovies()"
+    >
+    <button (click)="searchMovies()">Search</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <!-- Movie Details -->
+  <div *ngIf="selectedMovie" class="movie-details">
+    <h2>{{ selectedMovie.Title }} ({{ selectedMovie.Year }})</h2>
+    <div class="detail-content">
+      <img [src]="selectedMovie.Poster !== 'N/A' ? selectedMovie.Poster : getPosterUrl()" alt="{{ selectedMovie.Title }} poster">
+      <div class="movie-info">
+        <p *ngIf="selectedMovie.imdbRating"><strong>IMDb Rating:</strong> {{ selectedMovie.imdbRating }}/10</p>
+        <p *ngIf="selectedMovie.Rated"><strong>Rated:</strong> {{ selectedMovie.Rated }}</p>
+        <p *ngIf="selectedMovie.Runtime"><strong>Runtime:</strong> {{ selectedMovie.Runtime }}</p>
+        <p *ngIf="selectedMovie.Genre"><strong>Genre:</strong> {{ selectedMovie.Genre }}</p>
+        <p *ngIf="selectedMovie.Director"><strong>Director:</strong> {{ selectedMovie.Director }}</p>
+        <p *ngIf="selectedMovie.Writer"><strong>Writer:</strong> {{ selectedMovie.Writer }}</p>
+        <p *ngIf="selectedMovie.Actors"><strong>Actors:</strong> {{ selectedMovie.Actors }}</p>
+        <p *ngIf="selectedMovie.Plot"><strong>Plot:</strong> {{ selectedMovie.Plot }}</p>
+        <p *ngIf="selectedMovie.Language"><strong>Language:</strong> {{ selectedMovie.Language }}</p>
+        <p *ngIf="selectedMovie.Country"><strong>Country:</strong> {{ selectedMovie.Country }}</p>
+        <p *ngIf="selectedMovie.Awards"><strong>Awards:</strong> {{ selectedMovie.Awards }}</p>
+        <p *ngIf="selectedMovie.BoxOffice"><strong>Box Office:</strong> {{ selectedMovie.BoxOffice }}</p>
+      </div>
+    </div>
+    <button (click)="selectedMovie = null">Back to results</button>
+  </div>
+
+  <!-- Search Results -->
+  <div *ngIf="movies.length > 0 && !selectedMovie" class="movie-results">
+    <h2>Search Results</h2>
+    <div class="movie-grid">
+      <div *ngFor="let movie of movies" class="movie-card" (click)="getMovieDetails(movie.imdbID)">
+        <img [src]="movie.Poster !== 'N/A' ? movie.Poster : getPosterUrl()" alt="{{ movie.Title }} poster">
+        <h3>{{ movie.Title }}</h3>
+        <p>{{ movie.Year }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
